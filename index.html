@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Womaan 😌🤍</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Quicksand', 'sans-serif'],
+                        handwriting: ['Pacifico', 'cursive'],
+                    },
+                    colors: {
+                        pastel: {
+                            pink: '#ffc0cb',
+                            lavender: '#c8b6ff',
+                            peach: '#ffe5d9',
+                            cream: '#fff5f7',
+                            glow: '#ff9ebd'
+                        }
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(255, 192, 203, 0.3)',
+                        'glass-hover': '0 8px 32px 0 rgba(200, 182, 255, 0.5)',
+                        'glow': '0 0 20px rgba(255, 158, 189, 0.6)',
+                        'purple-glow': '0 0 30px rgba(138, 43, 226, 0.8)',
+                    },
+                    animation: {
+                        'wiggle': 'wiggle 1s ease-in-out infinite',
+                        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-3deg)' },
+                            '50%': { transform: 'rotate(3deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =========================================
+           CORE SYSTEM & SCROLLBAR
+           ========================================= */
+        body {
+            background-color: #fff5f7;
+            color: #4a4a4a;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #fff5f7; }
+        ::-webkit-scrollbar-thumb { background: #ffc0cb; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #c8b6ff; }
+
+        /* =========================================
+           MULTI-LAYER ANIMATED BACKGROUND
+           ========================================= */
+        .bg-mesh {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: linear-gradient(-45deg, #fff5f7, #ffe5d9, #ffc0cb, #c8b6ff, #fff5f7);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            z-index: -5;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .blob {
+            position: fixed; border-radius: 50%; filter: blur(80px); z-index: -4; opacity: 0.6;
+            animation: floatBlob 10s infinite alternate ease-in-out;
+        }
+        .blob-1 { width: 400px; height: 400px; background: #ffc0cb; top: -10%; left: -10%; }
+        .blob-2 { width: 500px; height: 500px; background: #c8b6ff; bottom: -20%; right: -10%; animation-delay: -5s; }
+        .blob-3 { width: 300px; height: 300px; background: #ffe5d9; top: 40%; left: 40%; animation-duration: 15s; }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 50px) scale(1.1); }
+        }
+
+        /* =========================================
+           GLASSMORPHISM UTILITIES
+           ========================================= */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.4); backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 32px 0 rgba(255, 192, 203, 0.2);
+        }
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.2) 100%);
+            backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+
+        /* =========================================
+           CUSTOM CURSOR & TRAILS
+           ========================================= */
+        .custom-cursor {
+            position: fixed; top: 0; left: 0; width: 20px; height: 20px;
+            background: rgba(255, 192, 203, 0.8); border-radius: 50%; pointer-events: none;
+            z-index: 99999; transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s, background 0.2s; mix-blend-mode: multiply;
+        }
+        .custom-cursor.hovering { width: 60px; height: 60px; background: rgba(200, 182, 255, 0.4); border: 2px solid white; }
+        .trail-particle {
+            position: fixed; pointer-events: none; z-index: 99998; font-size: 12px;
+            animation: fadeTrail 1s forwards cubic-bezier(0.1, 0.8, 0.3, 1);
+        }
+        @keyframes fadeTrail { 0% { opacity: 1; transform: scale(1) translateY(0); } 100% { opacity: 0; transform: scale(0.5) translateY(20px); } }
+
+        /* =========================================
+           TYPOGRAPHY & TEXT EFFECTS
+           ========================================= */
+        .text-gradient { background: linear-gradient(to right, #ff6b9e, #9b72ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .text-glow { text-shadow: 0 0 20px rgba(255, 158, 189, 0.8); }
+
+        /* =========================================
+           UI COMPONENTS & ANIMATIONS
+           ========================================= */
+        .polaroid {
+            background: white; padding: 12px 12px 40px 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative;
+        }
+        .polaroid:hover { transform: scale(1.05) rotate(0deg) !important; box-shadow: 0 20px 40px rgba(255, 192, 203, 0.4); z-index: 20; }
+        
+        .sticky-note {
+            background: #fef08a; box-shadow: 5px 5px 15px rgba(0,0,0,0.1); position: relative; transform: rotate(-2deg); transition: transform 0.3s;
+        }
+        .sticky-note:hover { transform: rotate(0deg) scale(1.02); }
+        .sticky-pin {
+            width: 20px; height: 20px; background: #ef4444; border-radius: 50%; position: absolute; top: -10px; left: 50%;
+            transform: translateX(-50%); box-shadow: inset -2px -2px 5px rgba(0,0,0,0.3), 2px 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .floating { animation: float 4s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        .pulse-glow { animation: pulseGlow 2s infinite; }
+        @keyframes pulseGlow { 0% { box-shadow: 0 0 0 0 rgba(255, 192, 203, 0.7); } 70% { box-shadow: 0 0 0 20px rgba(255, 192, 203, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 192, 203, 0); } }
+
+        .blur-overlay {
+            position: absolute; inset: 0; background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(20px);
+            display: flex; align-items: center; justify-content: center; z-index: 30; transition: all 0.8s ease; border-radius: inherit;
+        }
+        .blur-overlay.unlocked { opacity: 0; pointer-events: none; backdrop-filter: blur(0px); }
+
+        /* =========================================
+           NEW: KALA JAADU & JUMPSCARE OVERLAYS
+           ========================================= */
+        #kala-jaadu-overlay {
+            position: fixed; inset: 0; background: radial-gradient(circle, rgba(40,0,60,0.95) 0%, rgba(10,0,20,0.98) 100%);
+            z-index: 100000; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transition: opacity 1s ease;
+        }
+        #kala-jaadu-overlay.active { opacity: 1; pointer-events: all; }
+        .magic-text { text-shadow: 0 0 10px #d8b4fe, 0 0 30px #a855f7, 0 0 50px #7e22ce; color: #f3e8ff; }
+
+        #lovely-jumpscare {
+            position: fixed; inset: 0; background: rgba(255, 240, 245, 0.95); backdrop-filter: blur(10px);
+            z-index: 100001; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transform: scale(1.2); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        #lovely-jumpscare.active { opacity: 1; pointer-events: all; transform: scale(1); }
+
+        /* Micro Moments & Hidden Text */
+        .micro-moment { opacity: 0.4; font-size: 0.9rem; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; margin: 40px 0; font-weight: 600; }
+        .hidden-reveal { cursor: pointer; transition: all 0.3s; display: inline-block; }
+        .hidden-reveal .secret { display: none; opacity: 0; transition: opacity 0.5s; color: #ff6b9e; font-weight: bold; margin-left: 8px;}
+        .hidden-reveal.revealed .secret { display: inline; opacity: 1; animation: popIn 0.4s ease; }
+        .hidden-reveal.revealed .trigger { text-decoration: line-through; opacity: 0.6; }
+    </style>
+</head>
+<body class="antialiased selection:bg-pastel-pink selection:text-white relative">
+
+    <div id="cursor" class="custom-cursor hidden md:block"></div>
+
+    <div class="bg-mesh"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div id="particle-container" class="fixed inset-0 pointer-events-none z-[-1]"></div>
+
+    <audio id="bgMusic" loop>
+        <source src="XO.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="fixed top-6 right-6 z-50 flex gap-4">
+        <button id="audioToggle" class="w-12 h-12 rounded-full glass-panel flex items-center justify-center text-pink-500 hover:text-purple-500 hover:scale-110 hover:rotate-12 transition-all shadow-glass pulse-glow interactable">
+            <i class="fas fa-music"></i>
+        </button>
+    </div>
+
+    <div id="surprise-popup" class="fixed top-24 right-[-400px] glass-panel p-4 rounded-2xl flex items-center gap-4 z-50 transition-all duration-500 shadow-glass border-pink-300 border">
+        <div class="w-10 h-10 bg-pink-100 rounded-full flex items-center justify-center text-xl" id="popup-emoji">😤</div>
+        <div>
+            <h4 class="font-bold text-gray-800 text-sm" id="popup-title">HEY!</h4>
+            <p class="text-xs text-gray-600 font-medium" id="popup-text">You skipped something...</p>
+        </div>
+    </div>
+
+    <div id="lovely-jumpscare" class="interactable text-center px-6">
+        <h1 class="text-7xl font-bold text-pink-500 mb-6 drop-shadow-md animate-bounce">HEY 😤</h1>
+        <h2 class="text-3xl font-bold text-gray-700 font-handwriting">Just reminding you…</h2>
+        <p class="text-2xl mt-4 text-pink-600 font-bold bg-white/50 p-6 rounded-3xl shadow-glow">You're extremely precious 🍃</p>
+        <button onclick="closeJumpscare()" class="mt-10 px-8 py-3 bg-pink-400 text-white rounded-full font-bold shadow-lg hover:scale-110 transition-transform">Okay, okay 😌</button>
+    </div>
+
+    <div id="kala-jaadu-overlay" class="interactable px-6 text-center">
+        <i class="fas fa-wand-magic-sparkles text-7xl text-purple-400 mb-8 animate-pulse-fast floating"></i>
+        <h2 class="text-4xl md:text-5xl font-bold magic-text mb-6 font-handwriting">Too late... 🪄</h2>
+        <p class="text-xl md:text-2xl text-purple-200 mb-4 font-medium">I already took your hair for kala jaadu 😌</p>
+        <p class="text-lg md:text-xl text-pink-300 font-bold bg-purple-900/40 p-4 rounded-2xl border border-purple-500/30">
+            Now you're permanently stuck with me 😭
+        </p>
+        <button onclick="closeKalaJaadu()" class="mt-12 px-8 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-full font-bold shadow-purple-glow hover:scale-110 transition-transform">
+            Undo spell (failed) 🙄
+        </button>
+    </div>
+
+    <header class="relative w-full h-screen flex flex-col items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 flex items-center justify-center opacity-20 pointer-events-none">
+            <h1 class="text-[20vw] font-bold text-white whitespace-nowrap">MY WOMAAN</h1>
+        </div>
+        
+        <div class="relative z-10 text-center glass-panel p-12 rounded-[3rem] max-w-3xl mx-4" data-aos="zoom-in" data-aos-duration="1500">
+            <div class="mb-6 floating">
+                <i class="fas fa-crown text-5xl text-yellow-400 drop-shadow-md"></i>
+            </div>
+            <h2 class="text-xl md:text-2xl font-medium text-gray-500 mb-2 tracking-widest uppercase">Warning ⚰️</h2>
+            <div class="h-24 flex items-center justify-center mb-6">
+                <h1 id="hero-typing" class="text-4xl md:text-6xl font-bold text-gradient text-glow leading-tight"></h1>
+            </div>
+            <p class="text-lg text-gray-600 mb-10 font-medium">An interactive diary for my fav womaan. 😌</p>
+            
+            <button onclick="scrollToSection('chaotic-story')" class="interactable group relative inline-flex items-center justify-center px-8 py-4 font-bold text-white transition-all duration-200 bg-gradient-to-r from-pink-400 to-purple-400 font-pj rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500 hover:shadow-glow hover:-translate-y-1 hover:rotate-2">
+                <span class="mr-2">Enter the Chaos</span>
+                <i class="fas fa-arrow-down transition-transform group-hover:translate-y-1"></i>
+            </button>
+        </div>
+
+        <div class="absolute top-1/4 left-1/4 text-3xl floating" style="animation-delay: 0.5s">✨</div>
+        <div class="absolute bottom-1/4 right-1/4 text-3xl floating" style="animation-delay: 1.2s">💖</div>
+        <div class="absolute top-1/3 right-1/3 text-3xl floating" style="animation-delay: 2s">🌙</div>
+        <div class="absolute bottom-1/3 left-1/3 text-3xl floating" style="animation-delay: 1.5s">🪄</div>
+    </header>
+
+    <div class="micro-moment" data-aos="fade-in">I act dumb… but I care a lot 🤍</div>
+
+    <section id="chaotic-story" class="py-20 relative w-full flex flex-col items-center justify-center px-6">
+        <div class="max-w-4xl w-full">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4 font-handwriting tracking-wide">The Story of Us</h2>
+                <div class="h-1 w-24 bg-gradient-to-r from-pink-400 to-purple-400 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1 relative group" data-aos="fade-right">
+                    <div class="absolute inset-0 bg-gradient-to-r from-pink-300 to-purple-300 rounded-3xl blur-xl opacity-50 group-hover:opacity-70 transition-opacity"></div>
+                    <div class="glass-card p-8 rounded-3xl relative z-10 border-2 border-white/60 text-center interactable hover:-translate-y-2 transition-transform">
+                        <i class="fas fa-user-astronaut text-6xl text-purple-400 mb-6 floating"></i>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">The Idiot (Me)</h3>
+                        <p class="text-gray-600 leading-relaxed font-medium">
+                            Kinda dumb... kinda overthinker (abb km ho gya hai 👉👈). A guy who sometimes speaks before thinking, but deeply cares.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="order-1 md:order-2 relative group" data-aos="fade-left">
+                    <div class="absolute inset-0 bg-gradient-to-r from-purple-300 to-pink-300 rounded-3xl blur-xl opacity-50 group-hover:opacity-70 transition-opacity"></div>
+                    <div class="glass-card p-8 rounded-3xl relative z-10 border-2 border-white/60 text-center interactable hover:-translate-y-2 transition-transform">
+                        <i class="fas fa-crown text-6xl text-pink-400 mb-6 floating" style="animation-delay: 1s"></i>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">The Queen (Vann)</h3>
+                        <p class="text-gray-600 leading-relaxed font-medium">
+                            Acts like a "man-hater" playfully 🙄, has high standards, looks beautiful effortlessly, and pulls my tie (agr kabhi ft gya naa to fir dekhiyoo 😭⚰️). 👑
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="micro-moment" data-aos="fade-in">I notice more than I say 😒</div>
+
+    <section id="memory-wall" class="py-24 relative bg-white/20 backdrop-blur-sm border-y border-white/40">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-down">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4 font-handwriting">Photographic Evidence  </h2>
+                <p class="text-lg text-gray-600">Of us being absolutely chaotic </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="polaroid transform rotate-[-2deg] interactable" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="relative overflow-hidden group">
+                        <img src="CUte.jpeg" alt="Memory" class="w-full h-64 object-cover rounded-sm transition-transform duration-700 group-hover:scale-110 filter saturate-150">
+                        <div class="absolute inset-0 bg-pink-500/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+                            <p class="text-white font-bold text-xl drop-shadow-md">This moment >>> 😭</p>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-center font-handwriting text-xl text-gray-700">Looking cute as always 🤍</p>
+                </div>
+
+                <div class="polaroid transform rotate-[3deg] interactable mt-0 md:mt-12" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="relative overflow-hidden group">
+                        <img src="Attitude.png" alt="Memory" class="w-full h-64 object-cover rounded-sm transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-purple-500/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+                            <p class="text-white font-bold text-xl drop-shadow-md">My Womaan 😌</p>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-center font-handwriting text-xl text-gray-700">Can't deal with the attitude 🙄</p>
+                </div>
+
+                <div class="polaroid transform rotate-[-1deg] interactable" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="relative overflow-hidden group">
+                        <img src="Bulying.jpeg" alt="Memory" class="w-full h-64 object-cover rounded-sm transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-pink-400/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+                            <p class="text-white font-bold text-xl drop-shadow-md">Chaos. Pure chaos.</p>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-center font-handwriting text-xl text-gray-700">Stop bullying me 😭</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="noticed" class="py-24 relative px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="px-4 py-2 rounded-full bg-white/50 text-pink-500 font-bold text-sm tracking-widest uppercase shadow-sm border border-pink-100">Observation Mode </span>
+                <h2 class="text-4xl md:text-5xl font-bold mt-6 mb-4">
+                    <span class="text-gray-800">What I've Noticed</span> <br>
+                    <span class="text-gradient font-light">About You</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="tilt-card glass-panel p-8 rounded-3xl border-t-4 border-t-pink-400 interactable" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center mb-6 shadow-glow">
+                        <i class="fas fa-gem text-pink-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">No Settling</h3>
+                    <p class="text-gray-600 font-medium leading-relaxed">You are someone who doesn’t settle easily. You know your worth. (ig maine isliye bnaya website 🥲)</p>
+                </div>
+
+                <div class="tilt-card glass-panel p-8 rounded-3xl border-t-4 border-t-purple-400 interactable" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mb-6 shadow-glow">
+                        <i class="fas fa-arrow-trend-up text-purple-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">High Standards</h3>
+                    <p class="text-gray-600 font-medium leading-relaxed">You have high standards and honestly, that’s incredibly attractive.</p>
+                </div>
+
+                <div class="tilt-card glass-panel p-8 rounded-3xl border-t-4 border-t-yellow-400 interactable" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center mb-6 shadow-glow">
+                        <i class="fas fa-brain text-yellow-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Sapiosexual Vibes</h3>
+                    <p class="text-gray-600 font-medium leading-relaxed">You like intelligent and talented people. You value substance over surface.</p>
+                </div>
+
+                <div class="tilt-card glass-panel p-8 rounded-3xl border-t-4 border-t-blue-400 interactable" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-6 shadow-glow">
+                        <i class="fas fa-link text-blue-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Deep Connections</h3>
+                    <p class="text-gray-600 font-medium leading-relaxed">You believe in deep connection. Small talk bores you; you want the real, unfiltered stuff.</p>
+                </div>
+
+                <div class="tilt-card glass-panel p-8 rounded-3xl border-t-4 border-t-green-400 interactable" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-6 shadow-glow">
+                        <i class="fas fa-shield-heart text-green-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Soft Inside</h3>
+                    <p class="text-gray-600 font-medium leading-relaxed">You act independent and tough, but you feel deeply. And you prefer real over perfect.</p>
+                </div>
+
+                <div class="tilt-card glass-panel p-8 rounded-3xl border-t-4 border-t-gray-800 interactable bg-gradient-to-br from-white/60 to-gray-200/50" data-aos="fade-up" data-aos-delay="600">
+                    <div class="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center mb-6 shadow-lg hover:animate-spin">
+                        <i class="fas fa-user-secret text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Black Black Detected </h3>
+                    <p class="text-gray-700 font-medium leading-relaxed">
+                        You call me black black… but still i can made you laugh 😒
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="timeline" class="py-24 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-6 relative">
+            <h2 class="text-4xl font-bold text-center mb-16 text-gray-800 font-handwriting">Little Things I Remember 🐰</h2>
+            
+            <div class="relative wrap overflow-hidden p-10 h-full">
+                <div class="absolute border-opacity-20 border-gray-700 h-full border-2 left-1/2 transform -translate-x-1/2 rounded-full"></div>
+                
+                <div class="mb-12 flex justify-between items-center w-full right-timeline" data-aos="fade-left">
+                    <div class="order-1 w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-pink-400 shadow-xl w-8 h-8 rounded-full pulse-glow"></div>
+                    <div class="order-1 glass-card rounded-2xl w-5/12 px-6 py-4 interactable hover:scale-105 transition-transform">
+                        <h3 class="font-bold text-gray-800 text-lg">Your Music Taste</h3>
+                        <p class="text-sm leading-snug tracking-wide text-gray-600 text-opacity-100 mt-2">Always listening to ENHYPEN, Britney Spears I pay attention to the playlists you like 🎵</p>
+                    </div>
+                </div>
+
+                <div class="mb-12 flex justify-between flex-row-reverse items-center w-full left-timeline" data-aos="fade-right">
+                    <div class="order-1 w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-purple-400 shadow-xl w-8 h-8 rounded-full pulse-glow"></div>
+                    <div class="order-1 sticky-note rounded-lg w-5/12 px-6 py-4 interactable">
+                        <div class="sticky-pin"></div>
+                        <h3 class="font-bold text-gray-800 text-lg font-handwriting mt-2">The Eye Rolls</h3>
+                        <p class="text-sm leading-snug tracking-wide text-gray-700 text-opacity-100 mt-2">The exact expression you make when I say something slightly dumb 🙄</p>
+                    </div>
+                </div>
+
+                <div class="mb-12 flex justify-between items-center w-full right-timeline" data-aos="fade-left">
+                    <div class="order-1 w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-purple-800 shadow-xl w-8 h-8 rounded-full pulse-glow"></div>
+                    <div class="order-1 glass-card rounded-2xl w-5/12 px-6 py-4 interactable border-l-4 border-l-purple-600 text-center">
+                        <h3 class="font-bold text-purple-900 text-lg mb-2">Highly Classified 🪄</h3>
+                        <button onclick="triggerKalaJaadu()" class="w-full py-2 bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold rounded-xl border border-purple-300 transition-colors shadow-sm hover:animate-wiggle">
+                            Do NOT click (seriously 👾)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="understand" class="py-32 relative px-6 flex justify-center">
+        <div class="max-w-3xl w-full glass-panel rounded-[3rem] p-2 relative overflow-hidden shadow-2xl interactable" data-aos="zoom-in">
+            
+            <div id="secret-overlay" class="blur-overlay flex-col text-center p-8">
+                <i class="fas fa-lock text-4xl text-gray-400 mb-4 hover:rotate-12 transition-transform"></i>
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">Classified Emotional Data</h3>
+                <p class="text-gray-600 mb-6 font-medium">This section requires a soft heart to unlock.</p>
+                <button onclick="unlockSecret()" class="px-8 py-3 bg-gray-800 text-white rounded-full font-bold hover:bg-pink-500 hover:scale-105 transition-all shadow-lg group">
+                    Unlock 🔓 <span class="group-hover:inline hidden ml-2">🍃</span>
+                </button>
+            </div>
+
+            <div class="p-10 md:p-16 bg-white/40 rounded-[2.5rem] text-center">
+                <i class="fas fa-envelope-open-text text-5xl text-pink-400 mb-6 floating"></i>
+                <h2 class="text-3xl font-bold text-gray-800 mb-8 font-handwriting">What I Understand...</h2>
+                
+                <div class="space-y-6 text-lg text-gray-700 font-medium leading-relaxed">
+                    <p class="bg-white/50 p-4 rounded-xl">
+                        I said something stupid. A bad word that I meant as a joke, but I regret it deeply. <br>
+                        <span class="text-pink-600 font-bold">You are literally the opposite of that word.</span>
+                    </p>
+                    
+                    <p class="relative inline-block mt-4">
+                        <span class="absolute -left-8 top-0 text-3xl text-purple-200">"</span>
+                        When you said someone else knows you better… it hurt a little. 🍂
+                        <span class="absolute -right-8 bottom-0 text-3xl text-purple-200">"</span>
+                    </p>
+                    
+                    <p class="text-gray-600 text-base mt-2">
+                        But I didn’t say anything. I didn’t want to act defensive or ruin your mood. I act silly, but I care deeply about you. I just want to understand you more.
+                    </p>
+
+                    <div class="mt-6 pt-4 border-t border-pink-200/50">
+                        <span class="hidden-reveal group" onclick="this.classList.toggle('revealed')">
+                            <span class="trigger text-sm text-gray-400 border-b border-dashed border-gray-400">P.S. (Click me)</span>
+                            <span class="secret text-sm">You matter more than I say. </span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="game" class="py-24 relative px-6">
+        <div class="max-w-2xl mx-auto text-center" data-aos="fade-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">So... Status Update? 👉👈</h2>
+            <p class="text-gray-600 mb-10 font-medium">Based on the data presented, please select an option:</p>
+            
+            <div class="glass-card p-10 rounded-3xl relative h-80 flex flex-col items-center justify-center gap-6 overflow-hidden border border-pink-200">
+                
+                <div id="system-msg" class="absolute top-4 w-full text-center text-sm font-bold text-pink-500 h-6"></div>
+
+                <button id="btn-forgive" onclick="winGame()" class="interactable relative z-20 w-full max-w-xs py-4 rounded-2xl bg-gradient-to-r from-pink-400 to-purple-400 text-white font-bold text-xl shadow-glow hover:scale-110 transition-transform">
+                    Okay fine, I forgive you 😌
+                </button>
+                
+                <button id="btn-maybe" onmouseover="showMsg('Loading emotional damage recovery...')" onmouseout="showMsg('')" class="interactable relative z-10 w-full max-w-xs py-4 rounded-2xl bg-white/60 text-gray-700 font-bold text-xl hover:bg-yellow-100 hover:rotate-2 transition-all border border-transparent hover:border-yellow-300">
+                    Maybe 🤔
+                </button>
+
+                <button id="btn-no" class="interactable absolute bottom-10 w-full max-w-xs py-4 rounded-2xl bg-white/60 text-gray-700 font-bold text-xl border border-transparent transition-all z-30 shadow-sm">
+                    No 😤
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer id="final-section" class="py-32 relative text-center px-6 min-h-screen flex flex-col items-center justify-center opacity-0 transition-opacity duration-1000 hidden">
+        <div class="max-w-3xl glass-panel p-16 rounded-[4rem] relative overflow-hidden border-2 border-white shadow-2xl">
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPgo8cmVjdCB3aWR0aD0iOCIgaGVpZ2h0PSI4IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMSI+PC9yZWN0Pgo8cGF0aCBkPSJNMCAwTDggOFpNOCAwTDAgOFoiIHN0cm9rZT0iI2ZmY29jYiIgc3Ryb2tlLW9wYWNpdHk9IjAuMiI+PC9wYXRoPjwvc3ZnPg==')] opacity-50"></div>
+            
+            <i class="fas fa-heart text-8xl text-pink-500 drop-shadow-lg mb-8 pulse-glow rounded-full p-4 bg-white/30 backdrop-blur-sm relative z-10 hover:scale-110 transition-transform"></i>
+            
+            <h1 class="text-4xl md:text-6xl font-bold text-gray-800 mb-6 relative z-10 font-handwriting">
+                You're rare, <span class="text-pink-500">Vanshita.</span><br>
+                Don't change that.
+            </h1>
+            
+            <p class="text-xl text-gray-700 font-medium bg-white/60 p-4 rounded-2xl relative z-10 inline-block shadow-sm">
+                Thank you for being my womaan 😌⚰️
+                And mai pakka The Vampire Diaries complete krungaa 😭😭
+            </p>
+        </div>
+    </footer>
+
+
+    <script>
+        // --- 1. Custom Cursor Logic ---
+        const cursor = document.getElementById('cursor');
+        const interactables = document.querySelectorAll('.interactable, button, a, .hidden-reveal');
+
+        if (window.matchMedia("(pointer: fine)").matches) {
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+
+                if (Math.random() > 0.85) {
+                    createTrail(e.clientX, e.clientY);
+                }
+            });
+
+            interactables.forEach(el => {
+                el.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
+                el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
+            });
+        }
+
+        function createTrail(x, y) {
+            const trail = document.createElement('div');
+            trail.className = 'trail-particle';
+            const emojis = ['✨', '💖', '🤍', '🌸', '💫'];
+            trail.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            trail.style.left = x + (Math.random() * 20 - 10) + 'px';
+            trail.style.top = y + (Math.random() * 20 - 10) + 'px';
+            document.body.appendChild(trail);
+            setTimeout(() => trail.remove(), 1000);
+        }
+
+        // --- 2. Floating Particles Background ---
+        const container = document.getElementById('particle-container');
+        for (let i = 0; i < 40; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'absolute text-pink-300 opacity-30';
+            particle.innerHTML = Math.random() > 0.5 ? '<i class="fas fa-heart"></i>' : '<i class="fas fa-star"></i>';
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.top = Math.random() * 100 + 'vh';
+            particle.style.fontSize = (Math.random() * 12 + 8) + 'px';
+            particle.style.animation = `float ${Math.random() * 5 + 3}s ease-in-out infinite`;
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            container.appendChild(particle);
+        }
+
+        // --- 3. Typing Effect (UPDATED WITH NAME) ---
+        const textToType = "Hello, my womaan… Vann";
+        const typingElement = document.getElementById('hero-typing');
+        let typeIndex = 0;
+
+        function typeWriter() {
+            if (typeIndex < textToType.length) {
+                typingElement.innerHTML += textToType.charAt(typeIndex);
+                typeIndex++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+        
+        window.onload = () => {
+            AOS.init({ once: true, offset: 50 });
+            VanillaTilt.init(document.querySelectorAll(".tilt-card"), { max: 15, speed: 400, glare: true, "max-glare": 0.2 });
+            setTimeout(typeWriter, 1000);
+            setupScrollSpy();
+            
+            // Random Lovely Jumpscare Timer (between 20s and 40s)
+            setTimeout(() => {
+                document.getElementById('lovely-jumpscare').classList.add('active');
+            }, Math.random() * 20000 + 20000);
+        };
+
+        // --- 4. Audio Control ---
+        const audio = document.getElementById('bgMusic');
+        const audioBtn = document.getElementById('audioToggle');
+        let isPlaying = false;
+
+        audioBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                audio.pause();
+                audioBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                audioBtn.classList.remove('text-purple-500');
+            } else {
+                audio.volume = 0.3;
+                audio.play();
+                audioBtn.innerHTML = '<i class="fas fa-music"></i>';
+                audioBtn.classList.add('text-purple-500');
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // --- NEW: KALA JAADU & JUMPSCARE LOGIC ---
+        function triggerKalaJaadu() {
+            document.getElementById('kala-jaadu-overlay').classList.add('active');
+        }
+        function closeKalaJaadu() {
+            document.getElementById('kala-jaadu-overlay').classList.remove('active');
+        }
+        function closeJumpscare() {
+            document.getElementById('lovely-jumpscare').classList.remove('active');
+        }
+
+        // --- 5. Secret Reveal Logic ---
+        function unlockSecret() {
+            const overlay = document.getElementById('secret-overlay');
+            overlay.classList.add('unlocked');
+            confetti({ particleCount: 30, spread: 50, origin: { y: 0.6 }, colors: ['#ffc0cb', '#c8b6ff'] });
+        }
+
+        // --- 6. Game Logic (Chaotic Button) ---
+        const btnNo = document.getElementById('btn-no');
+        const gameBox = btnNo.parentElement;
+        const sysMsg = document.getElementById('system-msg');
+
+        btnNo.addEventListener('mouseenter', () => {
+            const boxRect = gameBox.getBoundingClientRect();
+            const btnRect = btnNo.getBoundingClientRect();
+            
+            const maxX = boxRect.width - btnRect.width - 40;
+            const maxY = boxRect.height - btnRect.height - 40;
+            
+            const randomX = Math.random() * maxX - (maxX / 2);
+            const randomY = Math.random() * maxY - (maxY / 2);
+            
+            btnNo.style.transform = `translate(${randomX}px, ${randomY}px) rotate(${Math.random() * 20 - 10}deg)`;
+            btnNo.style.background = "#ffe5d9";
+            btnNo.innerText = "Try clicking me 😂";
+            sysMsg.innerText = "Error 404: Forgiveness not found. Recalculating...";
+        });
+
+        function showMsg(msg) { sysMsg.innerText = msg; }
+
+        function winGame() {
+            document.getElementById('game').style.display = 'none';
+            const finalSec = document.getElementById('final-section');
+            finalSec.classList.remove('hidden');
+            
+            void finalSec.offsetWidth; 
+            finalSec.classList.remove('opacity-0');
+            finalSec.scrollIntoView({ behavior: 'smooth' });
+            
+            fireGrandConfetti();
+        }
+
+        // --- 7. Surprise Popups / Scroll Spy (UPDATED & CHAOTIC) ---
+        const popupsTriggered = { p1: false, p2: false, p3: false };
+        
+        function setupScrollSpy() {
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                
+                if (scrollY > 700 && scrollY < 1200 && !popupsTriggered.p1) {
+                    showPopup("WAIT 😤", "Vann… don’t skip this part!", "🚨");
+                    popupsTriggered.p1 = true;
+                }
+                if (scrollY > 2200 && scrollY < 2700 && !popupsTriggered.p2) {
+                    showPopup("ALERT 🤨", "Black black detected 😂", "🕵️‍♂️");
+                    popupsTriggered.p2 = true;
+                }
+                if (scrollY > 3500 && scrollY < 4000 && !popupsTriggered.p3) {
+                    showPopup("SYSTEM MSG 💖", "You are too important.", "✨");
+                    popupsTriggered.p3 = true;
+                }
+            });
+        }
+
+        function showPopup(title, text, emoji) {
+            const popup = document.getElementById('surprise-popup');
+            document.getElementById('popup-title').innerText = title;
+            document.getElementById('popup-text').innerText = text;
+            document.getElementById('popup-emoji').innerText = emoji;
+            
+            popup.style.right = '20px';
+            setTimeout(() => { popup.style.right = '-400px'; }, 4000);
+        }
+
+        // --- 8. Confetti System ---
+        function fireGrandConfetti() {
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) { return clearInterval(interval); }
+                var particleCount = 50 * (timeLeft / duration);
+                
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
+                    colors: ['#ffc0cb', '#c8b6ff', '#ffffff']
+                }));
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
+                    colors: ['#ffc0cb', '#c8b6ff', '#ffffff']
+                }));
+            }, 250);
+        }
+
+        // Utility
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
